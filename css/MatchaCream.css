@@ -1,0 +1,283 @@
+*{
+  box-sizing: border-box;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+
+/*-------------------------------------------------------------------------------------------------------body--*/
+body{
+    position:relative;
+
+    font-size:1.1rem;
+    
+    margin: 8px;
+ 
+    background-repeat: no-repeat;
+    background-color: #3c5150;
+    background-attachment: fixed;
+}
+
+#home /*body*/
+{
+    background-image:url(../images/room.png);
+}
+
+#myCourses /*body*/
+{
+    background-image:url(../images/compScreen.png);
+    background-position: 50% 20rem; 
+    background-attachment: scroll;
+    background-size: auto 768px;
+
+    height: calc(736px + 20rem);
+}
+
+#addCourse /*body*/
+{
+    background-image:url(../images/halfNotebook.png);
+    background-position: 0 20rem;
+    background-size: 100% calc(100% - 20rem);
+}
+
+#contactUs /*body*/
+{
+    background-image:url(../images/window.png);
+}
+
+#home, #contactUs{
+    background-position:center;
+    background-size: cover;
+}
+
+body:not(#myCourses){
+    height: calc(100vh - 32px);
+}
+
+/*----------------------------------------------------------------------------------------------------------text--*/
+/*---------------------------------font----padding--------------------------------*/
+h1,h2, label, nav a, th{
+    padding: 0.4em;
+
+    font-family: 'Press Start 2P', "Courier New",monospace;
+    line-height: 1.2;
+}
+nav{padding: 0.2em;}
+nav a{margin:0.2em;}
+p, a:not(nav a), td, input, textarea, footer{
+    padding: 0.2em;
+
+    font-family: 'VT323', monospace;
+    font-size: 1.4em;
+}
+
+a:hover{
+   font-size: 1.3em;
+
+   letter-spacing: 0.05em;
+   line-height: 1.2;
+}
+a:hover{cursor: pointer;}
+a:active{color:white; cursor:progress}
+
+footer{
+    text-align:center;
+}
+/*----------------------------------colors-------------------------------------------*/
+h1, h2, p, a:not(nav a), footer{
+    background-color: rgba(249, 244, 228,0.9); /*0.9 paper*/
+    color: #3c5150; /*dark mint*/
+}
+
+label, input, textarea, button{
+    color: #3c5150; /*dark mint*/
+}
+
+nav a, td, th {
+  color: #B1F2C2; /*mint*/
+}
+
+a:not(nav a){
+  border: 2px dashed #3c5150; /*dark mint*/
+}
+
+nav a, th {
+  border: 3px dashed #B1F2C2; /*mint*/
+}
+
+td {
+  border: 2px dashed #B1F2C2; /*mint*/
+}
+
+nav a, nav {
+  background-color: rgba(60, 81, 80, 0.8); /* 0.8 mint*/
+}
+
+/*---------------form------------------*/
+input, textarea{
+    background-color: rgba(60, 81, 80,0.2); /*0.2 dark mint*/
+}
+
+#add /*the button*/
+{
+    background-color:#B1F2C2; /*mint*/
+}
+
+
+/*----------------------------------------------------------------------------------------------------layout--*/
+h2{margin-bottom:0;}
+p{margin-top:0;}
+
+nav a, input, label{
+    display: block;
+}
+
+.containTable, .containForm, input, textarea, footer
+{
+    width: 100%;
+}
+footer{
+    position: absolute;
+    bottom: 0;
+}
+
+/*----------------containers----------------------*/
+table{border-spacing:0.2em;}
+.containForm, .containTable{
+    position: absolute;
+    overflow: auto;
+    scrollbar-color: #B1F2C2  transparent
+}
+.containForm{
+    top: 22rem;
+    left: 14vw;
+    width: calc(100% - 28vw);
+}
+.containTable{
+    top: calc(88px + 20em);
+    max-height: 400px;
+}
+
+/*-------------------------------------------------------------------------------------media--*/
+
+/*--------------------------------------------------------------------------------small-----*/
+@media (not (min-aspect-ratio: 1/1) ) and (min-aspect-ratio: 488/785) , (max-height: 50rem)
+{
+    .containForm{
+        position: static;
+        margin: 2.5em;
+    }
+
+    #addCourse{
+        background-image: url(../images/paper.png); 
+        background-size: cover;
+        background-attachment: scroll;
+    }
+}
+/*fix footers-----------------------------------------------------------------------*/
+@media(max-height: 50rem)
+{
+    #addCourse footer, #addCourse, .containForm{
+        position: static;
+    }
+}
+@media(max-height: 40em){
+    #contactUs, #home{
+        position: static;
+        footer{position: static;}
+    }
+    #contactUs{
+        footer{margin-top: 2em;}
+    }
+}
+
+@media(min-width: 598px)
+{
+    .containTable{
+        width: 589px;
+        left: calc(50vw - 306px);
+    }
+}
+
+
+/*-------------------------------------------------desktop------------------------------*/
+@media (min-aspect-ratio: 1/1)
+{
+
+    nav a, th {
+        border-width: 5px;
+    }
+    a:not(nav a),td {
+        border-width: 4px;
+    }
+    nav a{display: inline-block}
+
+    #home, #contactUs{
+        h2,p{padding:1em}
+        a:not(nav a){padding:0.5em;}
+    }
+
+    #myCourses{
+        background-position: 50% 13rem;
+        height: calc(736px + 11rem);
+        .containTable{top: calc(88px + 14rem);}
+    }
+
+    #addCourse{
+        background-image: url(../images/notebook.png);
+        background-position: 0 13rem;
+        background-size: auto calc(100vh - 13rem);
+        .containForm{
+            left: 225px;
+            top: 15.5rem;
+            width: 318px;
+            height: 498px;
+        }
+        @media(max-height: 53rem){
+            background-image: url(../images/paper.png);
+            background-size: 100% 100%;
+            .containForm{left: 3em;}
+        }
+
+    }
+    body:not(#myCourses){
+        height: calc(100vh - 32px - 0.5rem);
+    }
+    h2, p{
+        width: 50%;
+    }
+    body{font-size: 1.3rem}
+
+    @media (min-height: 53rem)and (min-width:1407px)
+    {
+      #myCourses{
+        background-position: 50% 0;
+        background-size: cover;
+        nav a{ display: block;}
+        @media(max-width: 1700px){
+            .containTable{
+                top:15%;
+                left: calc(50% - 365px);
+                width: 730px;
+                max-height: 500px;
+                height: 500px;
+            }
+        }      
+        @media(min-width:1701px){
+           .containTable{
+               top:15%;
+               left: calc(50% - 365px);
+               width: 730px;
+               max-height: 30vw;
+               height:30vw;
+           }
+        }
+        nav,h1{width:20%;}
+      }
+
+    
+}
+
+
+
